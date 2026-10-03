@@ -4,7 +4,7 @@
 
 **Lead Data Engineer · Azure Lakehouse · Real-Time Streaming · AI-Augmented Data Platforms**
 
-Siddipet, Telangana, India &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/adari-shashank/) &nbsp;·&nbsp; [Email](mailto:saishashankadari@gmail.com)
+Siddipet, Telangana, India &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/shashankadari/) &nbsp;·&nbsp; [Email](mailto:saishashankadari@gmail.com)
 
 `Azure Databricks` `Apache Spark` `Structured Streaming` `Delta Lake` `Unity Catalog` `Microsoft Fabric` `Azure Data Factory` `Apache Kafka` `Azure Data Explorer` `LLM Agents` `MCP`
 
