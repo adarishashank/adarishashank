@@ -32,7 +32,8 @@ Over 5+ years I have designed, built and run batch and real-time data platforms 
 ## Platform blueprint
 
 ```mermaid
-flowchart TB
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1B4257', 'primaryTextColor': '#F4F7F5', 'primaryBorderColor': '#3B6478', 'lineColor': '#3FA07C', 'clusterBkg': '#0F2B3C', 'clusterBorder': '#2C4A5A', 'titleColor': '#F4F7F5', 'fontFamily': 'ui-sans-serif, system-ui, sans-serif'}}}%%
+flowchart LR
     subgraph SRC["1 · Sources"]
         direction TB
         s1["Teradata · Hive Metastore<br/>Azure Synapse"]
@@ -46,7 +47,7 @@ flowchart TB
         i3["IoT Hub · Event Hubs<br/>Kafka · Stream Analytics"]
     end
     subgraph LAKE["3 · Lakehouse: Delta Lake on ADLS Gen2"]
-        direction LR
+        direction TB
         b["Bronze"] --> sv["Silver"] --> g["Gold · facts and dimensions"]
     end
     subgraph GOV["4 · Govern and validate"]
