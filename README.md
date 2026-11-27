@@ -1,31 +1,35 @@
-<div align="center">
+<a href="https://adarishashank.github.io"><img src="assets/hero.svg" width="100%" alt="Adari Durga Sai Shashank, Lead Data Engineer. Azure lakehouse, real-time streaming and AI-augmented data platforms."></a>
 
-# Adari Durga Sai Shashank
+**I move enterprise data estates onto Azure Databricks and Unity Catalog, then hand the business proof that every number still matches.**
 
-**Lead Data Engineer · Azure Lakehouse · Real-Time Streaming · AI-Augmented Data Platforms**
+Over 5+ years I have designed, built and run batch and real-time data platforms on Microsoft Azure, from source ingestion through governed lakehouse layers to the dashboards and downstream systems that depend on them. Today I am Technical Lead, Data Engineering at Cliff Systems LLP, delivering PepsiCo's Azure data platform modernization across Europe, APAC and Africa, and owning architecture, development standards, CI/CD and validation through production sign-off.
 
-Siddipet, Telangana, India &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/shashankadari/) &nbsp;·&nbsp; [Email](mailto:saishashankadari@gmail.com)
+<a href="https://www.linkedin.com/in/shashankadari/"><img src="assets/link-linkedin.svg" height="38" alt="LinkedIn"></a> <a href="mailto:saishashankadari@gmail.com"><img src="assets/link-email.svg" height="38" alt="Email"></a> <a href="https://adarishashank.github.io"><img src="assets/link-portfolio.svg" height="38" alt="Portfolio"></a>
 
-`Azure Databricks` `Apache Spark` `Structured Streaming` `Delta Lake` `Unity Catalog` `Microsoft Fabric` `Azure Data Factory` `Apache Kafka` `Azure Data Explorer` `LLM Agents` `MCP`
+## Outcomes
 
-</div>
+| Result | What I delivered | For |
+|---|---|---|
+| **51 billion rows, 1-hour window** | A config-driven Unity Catalog → ADLS Delta sync framework designed for a 51-billion-row fact table inside a 1-hour, event-triggered load window, with full-refresh and MERGE modes, parallel fan-out, run-overlap protection, dry-run mode and tiered verification. | PepsiCo |
+| **Audit-ready sign-off** | The migration sign-off framework: schema comparison, row counts and SHA-256 multiset row-hash reconciliation across Databricks workspaces, with variance-threshold gating. The independent validation team approves tables for production on its evidence. | PepsiCo |
+| **4 regions migrated** | Teradata workloads moved to Azure Databricks and Unity Catalog across Europe, Asia-Pacific, Africa / Middle East / South Asia and North America, owning source-to-target data parity through go-live. | Fortune 500 global manufacturer |
+| **739 → within 256** | ARM template parameterization re-engineered to fit Azure's 256-parameter limit, unblocking Azure Data Factory CI/CD. | PepsiCo |
+| **35% less material wastage** | The real-time IoT telemetry pipelines (IoT Hub, Event Hubs, Stream Analytics, Azure Data Explorer) behind the Digital Twin manufacturing program that achieved it. | Mars Global |
+| **20% lower cost, 30% better performance** | Led the Azure PaaS optimization initiative. | Mars Global |
 
----
+## How I lead
 
-I design, build and run batch and real-time data platforms on Microsoft Azure, from source ingestion through governed lakehouse layers to the dashboards, real-time stores and downstream systems that consume them. Across 5+ years that has meant Azure Databricks, Delta Lake, Unity Catalog and Microsoft Fabric with PySpark and Spark SQL; Azure Data Factory, Event Grid and Databricks Workflows for orchestration; Azure DevOps for CI/CD; and Event Hubs, Stream Analytics and Azure Data Explorer (Kusto) for streaming.
+- **Own delivery end to end.** Architecture, development standards, CI/CD and validation through production sign-off, coordinating contractor developers and cross-functional workstream owners.
+- **Write the rules down.** Defined the Unity Catalog and Synapse migration playbook: governed external-location access, clone-versus-CTAS copy strategy, Delta transaction-log recovery from checkpoints, and T-SQL → Spark SQL semantic-parity rules (null handling, case sensitivity, key normalization, aggregation order).
+- **Raise the team's ceiling.** Authored a six-volume Databricks enablement series (Unity Catalog, migration, compute, PySpark, performance tuning, SQL) with AI-assisted authoring, and was named Buddy Champion at Accenture for mentoring new joiners.
 
-**Now:** Technical Lead, Data Engineering at Cliff Systems LLP (client: PepsiCo). I lead the Hive Metastore → Unity Catalog migration of a pan-European retail-execution analytics platform, and deliver the APAC supply-chain Teradata → Azure Databricks migration and a South Africa topline and COGS pipeline migration to Unity Catalog, owning architecture, development standards, CI/CD and validation through production sign-off.
+## AI-augmented engineering
 
-## Impact highlights
+- **Model evaluation.** I evaluate frontier LLMs (Claude, ChatGPT, Grok, Mistral and others) across fast System 1 and reasoning System 2 models for engineering use cases.
+- **Agents and MCP.** I build with LLM agents, agentic workflows and Model Context Protocol (MCP) integrations for Databricks and Power BI, across migration, audit and validation work.
+- **Guardrailed rollout.** Led AI adoption for project teams (LLM-assisted code generation, code review, platform audits and documentation) with restricted Databricks data access for AI tools, project-level verification rules for generated output, dry-run defaults and human review before anything reaches production.
 
-- **51-billion-row fact table, 1-hour event-triggered window.** Designed and built a config-driven Unity Catalog → ADLS Delta sync framework for it: Databricks notebook, JSON table registry and Azure Data Factory orchestrator, with full-refresh and MERGE modes, parallel fan-out, run-overlap protection, dry-run mode and tiered verification.
-- **Audit-ready migration sign-off.** Built the sign-off framework (schema comparison, row counts and SHA-256 multiset row-hash reconciliation across Databricks workspaces, with variance-threshold gating) whose evidence the independent validation team uses to approve tables for production.
-- **Four-region Teradata → Databricks migration.** Migrated Teradata workloads to Azure Databricks and Unity Catalog across Europe, Asia-Pacific, Africa / Middle East / South Asia and North America for a Fortune 500 global manufacturer, owning source-to-target data parity through go-live.
-- **ARM template parameters: 739 → within Azure's 256 limit.** Re-engineered the parameterization to unblock Azure Data Factory CI/CD.
-- **Real-time IoT for a Digital Twin program that cut material wastage 35%.** Built telemetry pipelines on Azure IoT Hub, Event Hubs and Stream Analytics into Azure Data Explorer (Kusto) and SQL databases, powering Mars Global's real-time manufacturing monitoring platform.
-- **20% lower cost, 30% better system performance.** Led an Azure PaaS optimization initiative for Mars Global.
-
-## End to end
+## Platform blueprint
 
 ```mermaid
 flowchart TB
@@ -59,6 +63,9 @@ flowchart TB
     SRC --> ING --> LAKE --> GOV --> SRV
 ```
 
+<details>
+<summary>What I bring at each stage, from design to decommission</summary>
+
 | Stage | What I bring |
 |---|---|
 | **Design** | Lakehouse and medallion architecture, dimensional models (facts and dimensions), development standards |
@@ -69,51 +76,20 @@ flowchart TB
 | **Operate** | Azure Monitor, Log Analytics, Databricks system tables, Grafana, Datadog; Azure run-cost models built from rate-card pricing and pipeline-run telemetry |
 | **Decommission** | A schema-usage audit combining Databricks system tables (query history, lineage, Unity Catalog audit) with workspace, job, pipeline and dashboard scans; a cross-repository inventory of ADLS storage dependencies |
 
-## How I lead
+</details>
 
-- **Own delivery end to end.** Architecture, development standards, CI/CD and validation through production sign-off, coordinating contractor developers and cross-functional workstream owners.
-- **Write the rules down.** Defined the Unity Catalog and Synapse migration playbook: governed external-location access, clone-versus-CTAS copy strategy, Delta transaction-log recovery from checkpoints, and T-SQL → Spark SQL semantic-parity rules (null handling, case sensitivity, key normalization, aggregation order).
-- **Raise the team's ceiling.** Authored a six-volume Databricks enablement series (Unity Catalog, migration, compute, PySpark, performance tuning, SQL) with AI-assisted authoring, and was named Buddy Champion at Accenture for mentoring new joiners.
+## Stack
 
-## AI-augmented engineering
+| Area | Tools |
+|---|---|
+| **Languages** | <img src="assets/stack/python.svg" width="66" height="30" alt="Python"> <img src="assets/stack/pyspark.svg" width="74" height="30" alt="PySpark"> <img src="assets/stack/spark-sql.svg" width="85" height="30" alt="Spark SQL"> <img src="assets/stack/t-sql.svg" width="60" height="30" alt="T-SQL"> <img src="assets/stack/kql.svg" width="48" height="30" alt="KQL"> <img src="assets/stack/powershell.svg" width="92" height="30" alt="PowerShell"> <img src="assets/stack/javascript.svg" width="87" height="30" alt="JavaScript"> |
+| **Data platforms** | <img src="assets/stack/azure-databricks.svg" width="126" height="30" alt="Azure Databricks"> <img src="assets/stack/microsoft-fabric.svg" width="120" height="30" alt="Microsoft Fabric"> <img src="assets/stack/power-bi.svg" width="79" height="30" alt="Power BI"> <img src="assets/stack/delta-lake.svg" width="87" height="30" alt="Delta Lake"> <img src="assets/stack/unity-catalog.svg" width="104" height="30" alt="Unity Catalog"> <img src="assets/stack/adls-gen2.svg" width="91" height="30" alt="ADLS Gen2"> <img src="assets/stack/azure-synapse-analytics.svg" width="170" height="30" alt="Azure Synapse Analytics"> <img src="assets/stack/azure-data-explorer-kusto.svg" width="190" height="30" alt="Azure Data Explorer (Kusto)"> <img src="assets/stack/teradata.svg" width="78" height="30" alt="Teradata"> <img src="assets/stack/hive-metastore.svg" width="114" height="30" alt="Hive Metastore"> |
+| **Processing and streaming** | <img src="assets/stack/apache-spark.svg" width="107" height="30" alt="Apache Spark"> <img src="assets/stack/structured-streaming.svg" width="152" height="30" alt="Structured Streaming"> <img src="assets/stack/apache-kafka.svg" width="106" height="30" alt="Apache Kafka"> <img src="assets/stack/azure-event-hubs.svg" width="130" height="30" alt="Azure Event Hubs"> <img src="assets/stack/azure-stream-analytics.svg" width="163" height="30" alt="Azure Stream Analytics"> <img src="assets/stack/azure-iot-hub.svg" width="109" height="30" alt="Azure IoT Hub"> <img src="assets/stack/azure-event-grid.svg" width="124" height="30" alt="Azure Event Grid"> <img src="assets/stack/azure-logic-apps.svg" width="126" height="30" alt="Azure Logic Apps"> |
+| **Orchestration and DevOps** | <img src="assets/stack/azure-data-factory.svg" width="138" height="30" alt="Azure Data Factory"> <img src="assets/stack/databricks-workflows.svg" width="155" height="30" alt="Databricks Workflows"> <img src="assets/stack/azure-devops.svg" width="108" height="30" alt="Azure DevOps"> <img src="assets/stack/arm-templates.svg" width="115" height="30" alt="ARM templates"> <img src="assets/stack/databricks-asset-bundles.svg" width="176" height="30" alt="Databricks Asset Bundles"> <img src="assets/stack/databricks-cli.svg" width="112" height="30" alt="Databricks CLI"> <img src="assets/stack/git.svg" width="41" height="30" alt="Git"> |
+| **Observability** | <img src="assets/stack/azure-monitor.svg" width="108" height="30" alt="Azure Monitor"> <img src="assets/stack/log-analytics.svg" width="103" height="30" alt="Log Analytics"> <img src="assets/stack/databricks-system-tables.svg" width="174" height="30" alt="Databricks system tables"> <img src="assets/stack/grafana.svg" width="72" height="30" alt="Grafana"> <img src="assets/stack/datadog.svg" width="74" height="30" alt="Datadog"> |
+| **AI and LLM engineering** | <img src="assets/stack/llm-evaluation.svg" width="113" height="30" alt="LLM evaluation"> <img src="assets/stack/llm-agents.svg" width="91" height="30" alt="LLM agents"> <img src="assets/stack/model-context-protocol.svg" width="163" height="30" alt="Model Context Protocol"> <img src="assets/stack/agentic-workflows.svg" width="134" height="30" alt="Agentic workflows"> <img src="assets/stack/prompt-engineering.svg" width="142" height="30" alt="Prompt engineering"> <img src="assets/stack/ai-guardrails.svg" width="101" height="30" alt="AI guardrails"> |
 
-- **Model evaluation.** I evaluate frontier LLMs (Claude, ChatGPT, Grok, Mistral and others) across fast System 1 and reasoning System 2 models for engineering use cases.
-- **Agents and MCP.** I build with LLM agents, agentic workflows and Model Context Protocol (MCP) integrations for Databricks and Power BI, across migration, audit and validation work.
-- **Guardrailed rollout.** Led AI adoption for project teams (LLM-assisted code generation, code review, platform audits and documentation) with restricted Databricks data access for AI tools, project-level verification rules for generated output, dry-run defaults and human review before anything reaches production.
-
-## Tech stack
-
-**Languages**
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=FFD43B) ![PySpark](https://img.shields.io/badge/PySpark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white) ![Spark SQL](https://img.shields.io/badge/Spark%20SQL-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white) ![T-SQL](https://img.shields.io/badge/T--SQL-CC2927?style=for-the-badge) ![KQL](https://img.shields.io/badge/KQL-0078D4?style=for-the-badge) ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge) ![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
-
-**Data platforms**
-
-![Azure Databricks](https://img.shields.io/badge/Azure%20Databricks-FF3621?style=for-the-badge&logo=databricks&logoColor=white) ![Microsoft Fabric](https://img.shields.io/badge/Microsoft%20Fabric-117865?style=for-the-badge) ![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge) ![Delta Lake](https://img.shields.io/badge/Delta%20Lake-00ADD4?style=for-the-badge&logo=delta&logoColor=white) ![Unity Catalog](https://img.shields.io/badge/Unity%20Catalog-1B3139?style=for-the-badge&logo=databricks&logoColor=FF3621) ![ADLS Gen2](https://img.shields.io/badge/ADLS%20Gen2-0078D4?style=for-the-badge) ![Azure Synapse Analytics](https://img.shields.io/badge/Azure%20Synapse%20Analytics-0078D4?style=for-the-badge) ![Azure Data Explorer (Kusto)](https://img.shields.io/badge/Azure%20Data%20Explorer%20%28Kusto%29-0078D4?style=for-the-badge) ![Teradata](https://img.shields.io/badge/Teradata-F37440?style=for-the-badge&logo=teradata&logoColor=white) ![Hive Metastore](https://img.shields.io/badge/Hive%20Metastore-FDEE21?style=for-the-badge&logo=apachehive&logoColor=black)
-
-**Processing and streaming**
-
-![Apache Spark](https://img.shields.io/badge/Apache%20Spark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white) ![Structured Streaming](https://img.shields.io/badge/Structured%20Streaming-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white) ![Apache Kafka](https://img.shields.io/badge/Apache%20Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white) ![Azure Event Hubs](https://img.shields.io/badge/Azure%20Event%20Hubs-0078D4?style=for-the-badge) ![Azure Stream Analytics](https://img.shields.io/badge/Azure%20Stream%20Analytics-0078D4?style=for-the-badge) ![Azure IoT Hub](https://img.shields.io/badge/Azure%20IoT%20Hub-0078D4?style=for-the-badge) ![Azure Event Grid](https://img.shields.io/badge/Azure%20Event%20Grid-0078D4?style=for-the-badge) ![Azure Logic Apps](https://img.shields.io/badge/Azure%20Logic%20Apps-0078D4?style=for-the-badge)
-
-**Orchestration and DevOps**
-
-![Azure Data Factory](https://img.shields.io/badge/Azure%20Data%20Factory-0078D4?style=for-the-badge) ![Databricks Workflows](https://img.shields.io/badge/Databricks%20Workflows-FF3621?style=for-the-badge&logo=databricks&logoColor=white) ![Azure DevOps](https://img.shields.io/badge/Azure%20DevOps-0078D4?style=for-the-badge) ![ARM Templates](https://img.shields.io/badge/ARM%20Templates-0078D4?style=for-the-badge) ![Databricks Asset Bundles](https://img.shields.io/badge/Databricks%20Asset%20Bundles-FF3621?style=for-the-badge&logo=databricks&logoColor=white) ![Databricks CLI](https://img.shields.io/badge/Databricks%20CLI-FF3621?style=for-the-badge&logo=databricks&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05033?style=for-the-badge&logo=git&logoColor=white)
-
-**Observability**
-
-![Azure Monitor](https://img.shields.io/badge/Azure%20Monitor-0078D4?style=for-the-badge) ![Log Analytics](https://img.shields.io/badge/Log%20Analytics-0078D4?style=for-the-badge) ![Databricks System Tables](https://img.shields.io/badge/Databricks%20System%20Tables-FF3621?style=for-the-badge&logo=databricks&logoColor=white) ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white) ![Datadog](https://img.shields.io/badge/Datadog-632CA6?style=for-the-badge&logo=datadog&logoColor=white)
-
-**AI and LLM engineering**
-
-![LLM Evaluation](https://img.shields.io/badge/LLM%20Evaluation-7C3AED?style=for-the-badge) ![LLM Agents](https://img.shields.io/badge/LLM%20Agents-7C3AED?style=for-the-badge) ![Model Context Protocol](https://img.shields.io/badge/Model%20Context%20Protocol-000000?style=for-the-badge&logo=modelcontextprotocol&logoColor=white) ![Agentic Workflows](https://img.shields.io/badge/Agentic%20Workflows-7C3AED?style=for-the-badge) ![Prompt Engineering](https://img.shields.io/badge/Prompt%20Engineering-7C3AED?style=for-the-badge) ![AI Guardrails](https://img.shields.io/badge/AI%20Guardrails-7C3AED?style=for-the-badge)
-
-## GitHub stats
-
-![GitHub stats](https://github-readme-stats.vercel.app/api?username=adarishashank&show_icons=true&theme=dark)
-
-![GitHub streak](https://streak-stats.demolab.com?user=adarishashank&theme=dark)
-
-## Experience
+## Career
 
 ### Cliff Systems LLP — Technical Lead, Data Engineering
 *Hyderabad · Aug 2026 – Present · Client: PepsiCo, Azure data platform modernization across Europe, APAC and Africa*
@@ -163,7 +139,7 @@ Progressed from platform support to development to migration engineering on Azur
 
 </details>
 
-## Education, certification and recognition
+## Credentials
 
 - **B.Tech, Computer Science and Engineering** — Koneru Lakshmaiah Education Foundation (KL University), Guntur · 2017 – 2021
 - **Microsoft Certified: Azure Administrator Associate (AZ-104)** · 2023 – 2025
