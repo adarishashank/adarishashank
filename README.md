@@ -1,6 +1,4 @@
-<a href="https://adarishashank.github.io"><picture><source media="(max-width: 640px)" srcset="assets/hero-narrow.svg"><img src="assets/hero.svg" width="100%" alt="Shashank Adari, Lead Data Engineer. 5+ years on Microsoft Azure for PepsiCo, Mars and a Fortune 500 manufacturer."></picture></a>
-
-**I move enterprise data estates onto Azure Databricks and Unity Catalog, then hand the business proof that every number still matches.**
+<a href="https://adarishashank.github.io"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/masthead-narrow-dark.svg"><source media="(max-width: 640px)" srcset="assets/masthead-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/masthead-dark.svg"><img src="assets/masthead-light.svg" width="100%" alt="Shashank Adari, Lead Data Engineer, Hyderabad, India. I move enterprise data platforms to the cloud and prove the numbers still match. 51B rows in the largest table I have built a loader for. 4 regions migrated from Teradata to Databricks. 35% less material waste in the program my pipelines fed. 20% lower Azure cost from an optimization I led."></picture></a>
 
 Over 5+ years I have designed, built and run batch and real-time data platforms on Microsoft Azure, from source ingestion through governed lakehouse layers to the dashboards and downstream systems that depend on them. Today I am Technical Lead, Data Engineering at Cliff Systems LLP, delivering PepsiCo's Azure data platform modernization across Europe, APAC and Africa, and owning architecture, development standards, CI/CD and validation through production sign-off.
 
@@ -42,7 +40,7 @@ Over 5+ years I have designed, built and run batch and real-time data platforms 
 ## Platform blueprint
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1c1c26', 'primaryTextColor': '#f5f5f7', 'primaryBorderColor': '#33333f', 'lineColor': '#8a8a9a', 'clusterBkg': '#0a0a0e', 'clusterBorder': '#262632', 'titleColor': '#c8ff3d'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1A3152', 'primaryTextColor': '#F4EFE4', 'primaryBorderColor': '#34507A', 'lineColor': '#8A94A6', 'clusterBkg': '#10233F', 'clusterBorder': '#263A58', 'titleColor': '#C8A96E'}}}%%
 flowchart LR
     subgraph SRC["1 · Sources"]
         direction TB
@@ -89,16 +87,16 @@ flowchart LR
 
 </details>
 
-## Stack
+## Expertise
 
 | Area | Tools |
 |---|---|
-| **Languages** | <img src="assets/stack/python.svg" width="69" height="30" alt="Python"> <img src="assets/stack/pyspark.svg" width="75" height="30" alt="PySpark"> <img src="assets/stack/spark-sql.svg" width="87" height="30" alt="Spark SQL"> <img src="assets/stack/t-sql.svg" width="62" height="30" alt="T-SQL"> <img src="assets/stack/kql.svg" width="49" height="30" alt="KQL"> <img src="assets/stack/powershell.svg" width="94" height="30" alt="PowerShell"> <img src="assets/stack/javascript.svg" width="90" height="30" alt="JavaScript"> |
-| **Data platforms** | <img src="assets/stack/azure-databricks.svg" width="130" height="30" alt="Azure Databricks"> <img src="assets/stack/microsoft-fabric.svg" width="125" height="30" alt="Microsoft Fabric"> <img src="assets/stack/power-bi.svg" width="77" height="30" alt="Power BI"> <img src="assets/stack/delta-lake.svg" width="88" height="30" alt="Delta Lake"> <img src="assets/stack/unity-catalog.svg" width="109" height="30" alt="Unity Catalog"> <img src="assets/stack/adls-gen2.svg" width="92" height="30" alt="ADLS Gen2"> <img src="assets/stack/azure-synapse-analytics.svg" width="177" height="30" alt="Azure Synapse Analytics"> <img src="assets/stack/azure-data-explorer-kusto.svg" width="197" height="30" alt="Azure Data Explorer (Kusto)"> <img src="assets/stack/teradata.svg" width="80" height="30" alt="Teradata"> <img src="assets/stack/hive-metastore.svg" width="119" height="30" alt="Hive Metastore"> |
-| **Processing and streaming** | <img src="assets/stack/apache-spark.svg" width="109" height="30" alt="Apache Spark"> <img src="assets/stack/structured-streaming.svg" width="160" height="30" alt="Structured Streaming"> <img src="assets/stack/apache-kafka.svg" width="108" height="30" alt="Apache Kafka"> <img src="assets/stack/azure-event-hubs.svg" width="133" height="30" alt="Azure Event Hubs"> <img src="assets/stack/azure-stream-analytics.svg" width="169" height="30" alt="Azure Stream Analytics"> <img src="assets/stack/azure-iot-hub.svg" width="110" height="30" alt="Azure IoT Hub"> <img src="assets/stack/azure-event-grid.svg" width="127" height="30" alt="Azure Event Grid"> <img src="assets/stack/azure-logic-apps.svg" width="130" height="30" alt="Azure Logic Apps"> |
-| **Orchestration and DevOps** | <img src="assets/stack/azure-data-factory.svg" width="142" height="30" alt="Azure Data Factory"> <img src="assets/stack/databricks-workflows.svg" width="159" height="30" alt="Databricks Workflows"> <img src="assets/stack/azure-devops.svg" width="111" height="30" alt="Azure DevOps"> <img src="assets/stack/arm-templates.svg" width="118" height="30" alt="ARM templates"> <img src="assets/stack/databricks-asset-bundles.svg" width="182" height="30" alt="Databricks Asset Bundles"> <img src="assets/stack/databricks-cli.svg" width="113" height="30" alt="Databricks CLI"> <img src="assets/stack/git.svg" width="42" height="30" alt="Git"> |
-| **Observability** | <img src="assets/stack/azure-monitor.svg" width="112" height="30" alt="Azure Monitor"> <img src="assets/stack/log-analytics.svg" width="107" height="30" alt="Log Analytics"> <img src="assets/stack/databricks-system-tables.svg" width="181" height="30" alt="Databricks system tables"> <img src="assets/stack/grafana.svg" width="73" height="30" alt="Grafana"> <img src="assets/stack/datadog.svg" width="77" height="30" alt="Datadog"> |
-| **AI and LLM engineering** | <img src="assets/stack/llm-evaluation.svg" width="117" height="30" alt="LLM evaluation"> <img src="assets/stack/llm-agents.svg" width="95" height="30" alt="LLM agents"> <img src="assets/stack/model-context-protocol.svg" width="172" height="30" alt="Model Context Protocol"> <img src="assets/stack/agentic-workflows.svg" width="139" height="30" alt="Agentic workflows"> <img src="assets/stack/prompt-engineering.svg" width="148" height="30" alt="Prompt engineering"> <img src="assets/stack/ai-guardrails.svg" width="101" height="30" alt="AI guardrails"> |
+| **Languages** | Python, PySpark, SQL (Spark SQL, T-SQL), KQL, PowerShell, JavaScript |
+| **Data platforms** | Azure Databricks, Microsoft Fabric, Power BI, Delta Lake, Unity Catalog, ADLS Gen2, Azure Synapse Analytics, Azure Data Explorer (Kusto), Teradata, Hive Metastore |
+| **Processing and streaming** | Apache Spark, Spark Structured Streaming, Apache Kafka, Azure Event Hubs, Azure Stream Analytics, Azure IoT Hub, Azure Event Grid, Azure Logic Apps |
+| **Orchestration and DevOps** | Azure Data Factory, Databricks Workflows, Azure DevOps (Repos, YAML pipelines), ARM templates, Databricks Asset Bundles, Databricks CLI, Git |
+| **Observability** | Azure Monitor, Log Analytics, Databricks system tables, Grafana, Datadog |
+| **AI and LLM engineering** | LLM evaluation and selection, LLM agents, Model Context Protocol (MCP), agentic workflows, prompt engineering, AI guardrails |
 
 ## Career
 
