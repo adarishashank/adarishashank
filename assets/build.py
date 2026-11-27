@@ -1,10 +1,12 @@
-"""Regenerates the profile README images (hero, link buttons, stack pills).
+"""Regenerates the profile README images (hero, link buttons, stack pills, share card).
 
-Text is drawn as outlines, so the images look the same on every device and
-need no badge service. Needs fonttools plus two open-licence (OFL) fonts from
-github.com/google/fonts: Source Serif 4 and IBM Plex Sans (variable .ttf).
+They use the identity of adarishashank.github.io: its colours, logo mark and
+typefaces (Syne, Manrope, JetBrains Mono). Text is drawn as outlines, so the
+images look the same on every device and need no badge service. Needs fonttools
+plus the three variable .ttf files from github.com/google/fonts (ofl/syne,
+ofl/manrope, ofl/jetbrainsmono).
 
-    python assets/build.py <SourceSerif4.ttf> <IBMPlexSans.ttf>
+    python assets/build.py <Syne.ttf> <Manrope.ttf> <JetBrainsMono.ttf>
 
 Prints the stack table rows to paste into README.md.
 """
@@ -18,7 +20,10 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 OUT = Path(__file__).parent
-INK, INK_EDGE, PAPER, MUTED, MATCH, SOURCE = "#0F2B3C", "#2C4A5A", "#F4F7F5", "#A9C0C8", "#6FD3A8", "#5E7F8C"
+# Same values as :root in the site's static/css/site.css.
+BG, SURFACE, EDGE, INK, INK_2, MUTED, ACCENT = "#0a0a0e", "#15151d", "#33333f", "#f5f5f7", "#b9b9c6", "#8a8a9a", "#c8ff3d"
+NAME, ROLE = "Shashank Adari", "Lead Data Engineer"
+LEAD = ["5+ years on Microsoft Azure for PepsiCo,", "Mars and a Fortune 500 manufacturer"]
 
 STACK = [
     ("Languages", ["Python", "PySpark", "Spark SQL", "T-SQL", "KQL", "PowerShell", "JavaScript"]),
@@ -32,12 +37,12 @@ STACK = [
     ("AI and LLM engineering", ["LLM evaluation", "LLM agents", "Model Context Protocol", "Agentic workflows",
                                 "Prompt engineering", "AI guardrails"]),
 ]
-LINKS = ["LinkedIn", "Email", "Portfolio"]
+LINKS = [("Download CV", True), ("Portfolio", False), ("LinkedIn", False), ("Email", False)]
 
 
 class Face:
-    def __init__(self, path, **axes):
-        font = instantiateVariableFont(TTFont(path), axes)
+    def __init__(self, path, wght):
+        font = instantiateVariableFont(TTFont(path), {"wght": wght})
         self.glyphs, self.cmap, self.upm = font.getGlyphSet(), font.getBestCmap(), font["head"].unitsPerEm
 
     def width(self, text, size):
@@ -53,9 +58,10 @@ class Face:
         return f'<path fill="{fill}" d="{pen.getCommands()}"/>'
 
 
-def svg(name, w, h, body, label):
+def svg(name, w, h, body, label, px=None):
+    pw, ph = px or (w, h)
     (OUT / name).write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:g}" height="{h:g}" viewBox="0 0 {w:g} {h:g}" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{pw:g}" height="{ph:g}" viewBox="0 0 {w:g} {h:g}" '
         f'role="img" aria-label="{label}"><title>{label}</title>{body}</svg>\n')
 
 
@@ -70,41 +76,72 @@ def pill(face, label, name, fill, edge, ink, size=13, h=30, pad=12):
     return w
 
 
-def hero(serif, sans):
-    w, h, left = 880, 280, 48
-    name, role = "Adari Durga Sai Shashank", "Lead Data Engineer"
-    lines = ["Azure lakehouse, real-time streaming", "and AI-augmented data platforms"]
-    assert left + serif.width(name, 44) < 600, "name runs into the parity mark"
-    body = [f'<rect width="{w}" height="{h}" rx="14" fill="{INK}"/>',
-            serif.path(name, 44, left, 112, PAPER), sans.path(role, 20, left, 156, MATCH)]
-    body += [sans.path(t, 16, left, 192 + 24 * i, MUTED) for i, t in enumerate(lines)]
-    # Parity mark: the same rows on both sides of an equals sign, the job in one picture.
-    rows, bar, gap, x0, y0 = [78, 56, 70, 44, 78, 62, 50], 8, 11, 628, 80
-    x1 = x0 + 78 + 22 + 22 + 22
+def mark(x, y, size):
+    """The site's logo mark (static/brand/adari-shashank-mark-dark.svg)."""
+    return (f'<g transform="translate({x} {y}) scale({size / 64})" fill="none" stroke-linecap="round">'
+            '<path d="M9 34L32 12L55 34" stroke="#F2F5F8" stroke-width="7.5" stroke-linejoin="round"/>'
+            '<path d="M13 47C19.5 40 25.5 40 32 47S44.5 54 51 47" stroke="#60A5FA" stroke-width="6.5"/></g>')
+
+
+def parity(mono, x0, y0, rows, labels=True, bar=8, gap=11):
+    """The same rows on both sides of an equals sign: the job in one picture."""
+    out, x1 = [], x0 + 78 + 66
     for i, length in enumerate(rows):
         y = y0 + i * (bar + gap)
-        body.append(f'<rect x="{x0}" y="{y}" width="{length}" height="{bar}" rx="2" fill="{SOURCE}"/>')
-        body.append(f'<rect x="{x1}" y="{y}" width="{length}" height="{bar}" rx="2" fill="{MATCH}"/>')
-    mid = y0 + (len(rows) * (bar + gap) - gap) / 2
-    body += [f'<rect x="{x0 + 100}" y="{mid + dy}" width="22" height="4" rx="2" fill="{PAPER}"/>' for dy in (-8, 4)]
-    body += [sans.path("source", 13, x0, 232, MUTED), sans.path("target", 13, x1, 232, MUTED)]
-    svg("hero.svg", w, h, "".join(body), f"{name}, {role}. {' '.join(lines)}.")
+        out.append(f'<rect x="{x0}" y="{y}" width="{length}" height="{bar}" rx="2" fill="{MUTED}"/>')
+        out.append(f'<rect x="{x1}" y="{y}" width="{length}" height="{bar}" rx="2" fill="{ACCENT}"/>')
+    height = len(rows) * (bar + gap) - gap
+    out += [f'<rect x="{x0 + 100}" y="{y0 + height / 2 + dy}" width="22" height="4" rx="2" fill="{INK}"/>' for dy in (-8, 4)]
+    if labels:
+        out += [mono.path("source", 12, x0, y0 + height + 28, MUTED), mono.path("target", 12, x1, y0 + height + 28, MUTED)]
+    return "".join(out)
 
 
-def main(serif_path, sans_path):
-    serif = Face(serif_path, wght=600, opsz=48)
-    sans = Face(sans_path, wght=500, wdth=100)
+def wide(f, name, h, top, frame=True, footer=None, px=None):
+    w, left = 880, 48
+    size = min(54, int(54 * 540 / f["display"].width(NAME, 54)))  # largest size that stays clear of the parity mark
+    body = [f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="10" fill="{BG}" stroke="#262632"/>' if frame
+            else f'<rect width="{w}" height="{h}" fill="{BG}"/>',
+            mark(left, top + 36, 36), f["display"].path(NAME, size, left - 2, top + 146, INK),
+            f["role"].path(ROLE, 22, left, top + 190, ACCENT)]
+    body += [f["body"].path(t, 16, left, top + 228 + 24 * i, INK_2) for i, t in enumerate(LEAD)]
+    body.append(parity(f["mono"], 628, top + 84, [78, 56, 70, 44, 78, 62, 50]))
+    if footer:
+        body.append(f["mono"].path(footer, 13, left, h - 40, MUTED))
+    svg(name, w, h, "".join(body), f"{NAME}, {ROLE}. {' '.join(LEAD)}.", px)
+
+
+def narrow(f):
+    w, h, left = 440, 420, 32
+    first, last = NAME.split()
+    lead = ["5+ years on Microsoft Azure", "for PepsiCo, Mars and a", "Fortune 500 manufacturer"]
+    size = min(54, int(54 * (w - 2 * left - 8) / f["display"].width(first, 54)))
+    body = [f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="10" fill="{BG}" stroke="#262632"/>',
+            mark(left, 30, 36), f["display"].path(first, size, left - 2, 132, INK), f["display"].path(last, size, left - 2, 132 + size * 1.04, INK),
+            f["role"].path(ROLE, 22, left, 230, ACCENT)]
+    body += [f["body"].path(t, 17, left, 268 + 25 * i, INK_2) for i, t in enumerate(lead)]
+    body.append(parity(f["mono"], left, 350, [78, 56, 70], labels=False))
+    svg("hero-narrow.svg", w, h, "".join(body), f"{NAME}, {ROLE}. {' '.join(lead)}.")
+
+
+def main(syne, manrope, mono):
+    f = {"display": Face(syne, 800), "role": Face(syne, 700), "body": Face(manrope, 500),
+         "label": Face(manrope, 700), "pill": Face(manrope, 600), "mono": Face(mono, 500)}
     (OUT / "stack").mkdir(exist_ok=True)
-    hero(serif, sans)
-    for label in LINKS:
-        pill(sans, label, f"link-{slug(label)}.svg", MATCH, MATCH, INK, size=15, h=38, pad=18)
+    wide(f, "hero.svg", 300, 0)
+    narrow(f)
+    # Share card, 1280x640: export to PNG for the repo social preview and the site's og:image.
+    wide(f, "social-card.svg", 440, 56, frame=False, footer="adarishashank.github.io", px=(1280, 640))
+    for label, primary in LINKS:
+        pill(f["label"], label, f"link-{slug(label)}.svg", *((ACCENT, ACCENT, BG) if primary else (SURFACE, EDGE, INK)),
+             size=15, h=40, pad=18)
     for area, tools in STACK:
         cells = []
         for t in tools:
-            w = pill(sans, t, f"stack/{slug(t)}.svg", INK, INK_EDGE, PAPER)
+            w = pill(f["pill"], t, f"stack/{slug(t)}.svg", SURFACE, EDGE, INK)
             cells.append(f'<img src="assets/stack/{slug(t)}.svg" width="{w}" height="30" alt="{t}">')
         print(f"| **{area}** | {' '.join(cells)} |")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])
