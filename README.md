@@ -32,7 +32,7 @@ Over 5+ years I have designed, built and run batch and real-time data platforms 
 ## Platform blueprint
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1B4257', 'primaryTextColor': '#F4F7F5', 'primaryBorderColor': '#3B6478', 'lineColor': '#3FA07C', 'clusterBkg': '#0F2B3C', 'clusterBorder': '#2C4A5A', 'titleColor': '#F4F7F5', 'fontFamily': 'ui-sans-serif, system-ui, sans-serif'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#1B4257', 'primaryTextColor': '#F4F7F5', 'primaryBorderColor': '#3B6478', 'lineColor': '#3FA07C', 'clusterBkg': '#0F2B3C', 'clusterBorder': '#2C4A5A', 'titleColor': '#F4F7F5'}}}%%
 flowchart LR
     subgraph SRC["1 · Sources"]
         direction TB
@@ -46,9 +46,9 @@ flowchart LR
         i2["Databricks Workflows<br/>Delta control tables"]
         i3["IoT Hub · Event Hubs<br/>Kafka · Stream Analytics"]
     end
-    subgraph LAKE["3 · Lakehouse: Delta Lake on ADLS Gen2"]
+    subgraph LAKE["3 · Lakehouse"]
         direction TB
-        b["Bronze"] --> sv["Silver"] --> g["Gold · facts and dimensions"]
+        b["Bronze<br/>Delta Lake on ADLS Gen2"] --> sv["Silver"] --> g["Gold · facts and dimensions"]
     end
     subgraph GOV["4 · Govern and validate"]
         direction TB
