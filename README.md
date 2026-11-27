@@ -83,14 +83,35 @@ flowchart TB
 
 ## Tech stack
 
-| Area | Tools |
-|---|---|
-| **Languages** | Python · PySpark · SQL (Spark SQL, T-SQL) · KQL · PowerShell · JavaScript |
-| **Data platforms** | Azure Databricks · Microsoft Fabric · Power BI · Delta Lake · Unity Catalog · ADLS Gen2 · Azure Synapse Analytics (serverless SQL) · Azure Data Explorer (Kusto) · Teradata · Hive Metastore |
-| **Processing and streaming** | Apache Spark · Spark Structured Streaming · Apache Kafka · Azure Event Hubs · Azure Stream Analytics · Azure IoT Hub · Azure Event Grid · Azure Logic Apps |
-| **Orchestration and DevOps** | Azure Data Factory · Databricks Workflows · Azure DevOps (Repos, YAML pipelines) · ARM templates · Databricks Asset Bundles · Databricks CLI · Git |
-| **Observability** | Azure Monitor · Log Analytics · Databricks system tables (query history, lineage, audit) · Grafana · Datadog |
-| **AI and LLM engineering** | LLM evaluation and selection · LLM agents · Model Context Protocol (MCP) · agentic workflows · prompt engineering · AI guardrails |
+**Languages**
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=FFD43B) ![PySpark](https://img.shields.io/badge/PySpark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white) ![Spark SQL](https://img.shields.io/badge/Spark%20SQL-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white) ![T-SQL](https://img.shields.io/badge/T--SQL-CC2927?style=for-the-badge) ![KQL](https://img.shields.io/badge/KQL-0078D4?style=for-the-badge) ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge) ![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
+
+**Data platforms**
+
+![Azure Databricks](https://img.shields.io/badge/Azure%20Databricks-FF3621?style=for-the-badge&logo=databricks&logoColor=white) ![Microsoft Fabric](https://img.shields.io/badge/Microsoft%20Fabric-117865?style=for-the-badge) ![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge) ![Delta Lake](https://img.shields.io/badge/Delta%20Lake-00ADD4?style=for-the-badge&logo=delta&logoColor=white) ![Unity Catalog](https://img.shields.io/badge/Unity%20Catalog-1B3139?style=for-the-badge&logo=databricks&logoColor=FF3621) ![ADLS Gen2](https://img.shields.io/badge/ADLS%20Gen2-0078D4?style=for-the-badge) ![Azure Synapse Analytics](https://img.shields.io/badge/Azure%20Synapse%20Analytics-0078D4?style=for-the-badge) ![Azure Data Explorer (Kusto)](https://img.shields.io/badge/Azure%20Data%20Explorer%20%28Kusto%29-0078D4?style=for-the-badge) ![Teradata](https://img.shields.io/badge/Teradata-F37440?style=for-the-badge&logo=teradata&logoColor=white) ![Hive Metastore](https://img.shields.io/badge/Hive%20Metastore-FDEE21?style=for-the-badge&logo=apachehive&logoColor=black)
+
+**Processing and streaming**
+
+![Apache Spark](https://img.shields.io/badge/Apache%20Spark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white) ![Structured Streaming](https://img.shields.io/badge/Structured%20Streaming-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white) ![Apache Kafka](https://img.shields.io/badge/Apache%20Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white) ![Azure Event Hubs](https://img.shields.io/badge/Azure%20Event%20Hubs-0078D4?style=for-the-badge) ![Azure Stream Analytics](https://img.shields.io/badge/Azure%20Stream%20Analytics-0078D4?style=for-the-badge) ![Azure IoT Hub](https://img.shields.io/badge/Azure%20IoT%20Hub-0078D4?style=for-the-badge) ![Azure Event Grid](https://img.shields.io/badge/Azure%20Event%20Grid-0078D4?style=for-the-badge) ![Azure Logic Apps](https://img.shields.io/badge/Azure%20Logic%20Apps-0078D4?style=for-the-badge)
+
+**Orchestration and DevOps**
+
+![Azure Data Factory](https://img.shields.io/badge/Azure%20Data%20Factory-0078D4?style=for-the-badge) ![Databricks Workflows](https://img.shields.io/badge/Databricks%20Workflows-FF3621?style=for-the-badge&logo=databricks&logoColor=white) ![Azure DevOps](https://img.shields.io/badge/Azure%20DevOps-0078D4?style=for-the-badge) ![ARM Templates](https://img.shields.io/badge/ARM%20Templates-0078D4?style=for-the-badge) ![Databricks Asset Bundles](https://img.shields.io/badge/Databricks%20Asset%20Bundles-FF3621?style=for-the-badge&logo=databricks&logoColor=white) ![Databricks CLI](https://img.shields.io/badge/Databricks%20CLI-FF3621?style=for-the-badge&logo=databricks&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05033?style=for-the-badge&logo=git&logoColor=white)
+
+**Observability**
+
+![Azure Monitor](https://img.shields.io/badge/Azure%20Monitor-0078D4?style=for-the-badge) ![Log Analytics](https://img.shields.io/badge/Log%20Analytics-0078D4?style=for-the-badge) ![Databricks System Tables](https://img.shields.io/badge/Databricks%20System%20Tables-FF3621?style=for-the-badge&logo=databricks&logoColor=white) ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white) ![Datadog](https://img.shields.io/badge/Datadog-632CA6?style=for-the-badge&logo=datadog&logoColor=white)
+
+**AI and LLM engineering**
+
+![LLM Evaluation](https://img.shields.io/badge/LLM%20Evaluation-7C3AED?style=for-the-badge) ![LLM Agents](https://img.shields.io/badge/LLM%20Agents-7C3AED?style=for-the-badge) ![Model Context Protocol](https://img.shields.io/badge/Model%20Context%20Protocol-000000?style=for-the-badge&logo=modelcontextprotocol&logoColor=white) ![Agentic Workflows](https://img.shields.io/badge/Agentic%20Workflows-7C3AED?style=for-the-badge) ![Prompt Engineering](https://img.shields.io/badge/Prompt%20Engineering-7C3AED?style=for-the-badge) ![AI Guardrails](https://img.shields.io/badge/AI%20Guardrails-7C3AED?style=for-the-badge)
+
+## GitHub stats
+
+![GitHub stats](https://github-readme-stats.vercel.app/api?username=adarishashank&show_icons=true&theme=dark)
+
+![GitHub streak](https://streak-stats.demolab.com?user=adarishashank&theme=dark)
 
 ## Experience
 
