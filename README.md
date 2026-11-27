@@ -23,6 +23,8 @@ Over 5+ years I have designed, built and run batch and real-time data platforms 
 |---|---|
 | [**This portfolio is a data pipeline**](https://adarishashank.github.io) ([code](https://github.com/adarishashank/adarishashank.github.io)) | My site is built the way I build data platforms: a Python pipeline with bronze, silver and gold layers and data-quality checks that fail the build, deployed by GitHub Actions every night. |
 | [**pbi-validator**](https://github.com/adarishashank/pbi-validator) | End-to-end Power BI report validation: it compares two reports in headless Chromium, produces screenshot and data diffs, and uses AI to triage the differences. |
+| [**Teradata2DDL**](https://adarishashank.github.io/Teradata2DDL/) ([code](https://github.com/adarishashank/Teradata2DDL)) | Paste Teradata DDL and get Databricks DDL back, with an explanation of every change. One HTML file that runs in the browser. |
+| [**Teradata → Databricks Schema Harvester**](https://github.com/adarishashank/TD_ADB-Conversion-Tool) | Reads Teradata column metadata for a list of tables and generates Unity Catalog `CREATE TABLE` DDL with a type-mapping workbook. |
 | [**Comparing two tables without ORDER BY**](https://adarishashank.github.io/blog/comparing-tables-without-order-by/) | The method behind my migration sign-off work: a multiset of SHA-256 row hashes shows exactly which rows differ, ignores row order and still catches duplicates. |
 
 ## How I lead
